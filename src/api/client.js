@@ -1,7 +1,7 @@
 import { mockAgentTable, mockSessions } from '../data/mockData';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false';
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 const AI_BASE_URL = import.meta.env.VITE_AI_BASE_URL || 'https://api.deepseek.com';
 const AI_MODEL = import.meta.env.VITE_AI_MODEL || 'deepseek-chat';
 const AI_API_KEY = import.meta.env.VITE_AI_API_KEY || '';

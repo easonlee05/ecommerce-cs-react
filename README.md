@@ -32,7 +32,7 @@ cp .env.example .env
 
 - `VITE_USE_MOCK=true`：使用本地 mock 数据（默认）
 - `VITE_USE_MOCK=false`：改为请求真实接口
-- `VITE_API_BASE_URL=http://localhost:8080/api`：真实接口基础地址
+- `VITE_API_BASE_URL=/api`：真实接口基础地址（生产推荐相对路径）
 - `VITE_AI_PROXY_PATH=/api/ai/chat`：AI 走服务端代理（推荐）
 
 ### AI 回复（真实大模型）
@@ -64,6 +64,7 @@ VITE_AI_PROXY_PATH=/api/ai/chat
    - Output Directory: `dist`
 3. 在 Vercel 项目环境变量中配置（**生产环境**）：
    - `VITE_USE_MOCK=false`
+   - `VITE_API_BASE_URL=/api`
    - `VITE_AI_PROXY_PATH=/api/ai/chat`
    - `DEEPSEEK_API_KEY=sk-xxxx`（仅服务端可见）
    - 可选：`AI_BASE_URL=https://api.deepseek.com`
@@ -75,6 +76,20 @@ VITE_AI_PROXY_PATH=/api/ai/chat
 
 项目已包含 Vercel Serverless 代理：`api/ai/chat.js`  
 前端调用 `/api/ai/chat`，由服务端持有 Key，避免前端泄露密钥。
+
+### 已内置业务接口（用于线上演示）
+
+项目已提供以下 Serverless mock 接口，部署到 Vercel 后可直接使用：
+
+- `GET /api/sessions`
+- `GET /api/agents/performance`
+- `POST /api/sessions/:id/messages`
+- `POST /api/sessions/:id/transfer`
+
+因此线上建议配置：
+
+- `VITE_USE_MOCK=false`
+- `VITE_API_BASE_URL=/api`
 
 ## 真实接口约定
 
